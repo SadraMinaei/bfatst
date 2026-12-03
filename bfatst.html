@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f3f5f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 4px 20px #0001;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1687ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #086bd1;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h3>ورود آزمایشی</h3>
+
+    <input
+        id="code"
+        type="text"
+        placeholder="کد را وارد کنید"
+        autocomplete="off"
+    >
+
+    <button id="confirm">
+        تأیید
+    </button>
+
+    <p id="result">منتظر دریافت کد...</p>
+
+</div>
+
+<script>
+    const input = document.getElementById("code");
+    const button = document.getElementById("confirm");
+    const result = document.getElementById("result");
+
+    function submitCode() {
+
+        const code = input.value.trim();
+
+        if (!code) {
+            result.textContent = "لطفاً کد را وارد کنید.";
+            input.focus();
+            return;
+        }
+
+        result.textContent = "کد دریافت شد.";
+
+        input.value = "";
+        input.focus();
+    }
+
+    button.addEventListener("click", submitCode);
+
+    input.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            submitCode();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
